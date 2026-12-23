@@ -1,0 +1,8 @@
+android/obj/
+android/gen/
+android/debug.keystore
+windows/node_modules/
+windows/bin/
+windows/dist/
+windows/__pycache__/
+*.idsig

@@ -1,0 +1,8 @@
+{
+  "name": "ochagwu-habits-windows",
+  "version": "1.0.0",
+  "private": true,
+  "description": "OCHAGWU Habits for Windows. Built by Isaac Ochagwu Ijachi.",
+  "scripts": { "build": "bash build-windows.sh" },
+  "devDependencies": { "@neutralinojs/neu": "^11.8.0" }
+}

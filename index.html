@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OCHAGWU Habits</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="logo" aria-hidden="true">✓</div>
+    <div>
+      <h1>OCHAGWU Habits</h1>
+      <p class="tag">Small steps daily. Unlimited habits, free forever.</p>
+    </div>
+  </div>
+  <button id="addBtn" class="btn primary">+ New habit</button>
+</header>
+
+<div id="welcome" class="welcome" hidden>
+  <p><strong>Welcome!</strong> Built for you by Isaac Ochagwu Ijachi. Add your first habit,
+  tick it off each day, and watch the streak grow. Forgot yesterday? You can fix past days —
+  no streak lost to a forgotten tap.</p>
+  <button id="welcomeClose" class="btn small">Got it</button>
+</div>
+
+<div id="reminderBar" class="reminder-bar" hidden></div>
+
+<main>
+  <section class="card summary" aria-label="Today summary">
+    <div class="ring-wrap">
+      <svg viewBox="0 0 120 120" class="ring" role="img" aria-label="Today progress">
+        <circle cx="60" cy="60" r="52" class="ring-bg"></circle>
+        <circle cx="60" cy="60" r="52" class="ring-fg" id="ringFg"></circle>
+      </svg>
+      <div class="ring-label"><strong id="todayPct">0%</strong><span>today</span></div>
+    </div>
+    <div class="summary-stats">
+      <div><strong id="statToday">0/0</strong><span>done today</span></div>
+      <div><strong id="statStreak">0 🔥</strong><span>best streak</span></div>
+      <div><strong id="statWeek">0%</strong><span>last 7 days</span></div>
+      <div><strong id="statChecks">0</strong><span>total check-ins</span></div>
+    </div>
+  </section>
+
+  <section class="card" aria-label="Habits">
+    <div class="day-nav">
+      <button id="prevDay" class="btn small" aria-label="Previous day">‹</button>
+      <div class="day-title">
+        <strong id="dayTitle">Today</strong>
+        <span id="daySub"></span>
+      </div>
+      <button id="nextDay" class="btn small" aria-label="Next day">›</button>
+      <button id="todayBtn" class="btn small" hidden>Back to today</button>
+    </div>
+    <p id="fixHint" class="hint" hidden>You're viewing a past day — tick or untick to fix it. Streaks update instantly.</p>
+    <div id="filters" class="filters" role="group" aria-label="Category filter"></div>
+    <div id="habitList"></div>
+    <div id="emptyState" class="empty" hidden>
+      <p class="empty-icon">🌱</p>
+      <p><strong>No habits yet.</strong><br>Start with one small thing you can do every day.</p>
+      <button id="sampleBtn" class="btn">Add 3 sample habits</button>
+    </div>
+  </section>
+
+  <section class="card" aria-label="Statistics">
+    <h2>Your last 14 days</h2>
+    <div id="chart" class="chart" role="img" aria-label="Bar chart of daily completion for the last 14 days"></div>
+    <h2>Consistency map <span class="sub">(last 10 weeks)</span></h2>
+    <div id="heatmap" class="heatmap" aria-hidden="true"></div>
+    <h2>By category <span class="sub">(30-day completion)</span></h2>
+    <div id="catStats"></div>
+  </section>
+
+  <section class="card" id="archivedCard" aria-label="Archived habits" hidden>
+    <h2>Archived</h2>
+    <div id="archivedList"></div>
+  </section>
+
+  <section class="card" aria-label="Reminders and data">
+    <h2>Reminders</h2>
+    <p class="hint">Set a reminder time on any habit. Reminders appear in the app, and as a
+    system notification where your device allows it while the app is open. OCHAGWU Habits
+    has no background service, so nothing can notify you while the app is fully closed —
+    that's the honest limit of an offline app with no account.</p>
+    <button id="notifyBtn" class="btn small">Enable notifications</button>
+    <span id="notifyStatus" class="hint"></span>
+    <h2>Your data</h2>
+    <p class="hint">Everything is stored only on this device and works fully offline.
+    Export a JSON backup any time; import it on another device to move your habits.</p>
+    <div class="row">
+      <button id="exportBtn" class="btn small">⬇ Export JSON</button>
+      <label class="btn small file-label">⬆ Import JSON
+        <input type="file" id="importFile" accept=".json,application/json" hidden>
+      </label>
+    </div>
+    <p id="dataMsg" class="hint" role="status"></p>
+  </section>
+
+  <section class="card premium" aria-label="Premium">
+    <h2>⭐ OCHAGWU Habits Premium — $1.99 one-off <span class="sub">(coming soon)</span></h2>
+    <p>Every core feature here is free with <strong>unlimited habits</strong> — no subscription,
+    no ads, ever. A future optional Premium unlock ($1.99, paid once) is planned for extras
+    like custom themes, deeper statistics and widgets. It isn't purchasable yet, and nothing
+    in this version is locked behind it.</p>
+  </section>
+
+  <footer>OCHAGWU Habits v1.0 · Built by Isaac Ochagwu Ijachi · Offline · No account · No ads</footer>
+</main>
+
+<div id="modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <h2 id="modalTitle">New habit</h2>
+    <label>Name <input id="fName" type="text" maxlength="80" placeholder="e.g. Read 10 pages"></label>
+    <div class="row">
+      <label>Icon
+        <select id="fIcon">
+          <option>✅</option><option>📚</option><option>🏃</option><option>💧</option>
+          <option>🧘</option><option>💪</option><option>✍️</option><option>🎸</option>
+          <option>💻</option><option>🙏</option><option>🥗</option><option>😴</option>
+          <option>💰</option><option>🧹</option><option>❤️</option><option>🌅</option>
+        </select>
+      </label>
+      <label>Category <select id="fCategory"></select></label>
+      <label>Colour <input id="fColor" type="color" value="#22c55e"></label>
+    </div>
+    <fieldset class="days-field">
+      <legend>Repeat on</legend>
+      <div id="fDays" class="days"></div>
+      <p class="hint">All days selected = every day. Streaks only count scheduled days.</p>
+    </fieldset>
+    <div class="row">
+      <label>Reminder time <input id="fReminder" type="time"></label>
+      <label class="grow">Note <input id="fNote" type="text" maxlength="200" placeholder="Optional"></label>
+    </div>
+    <p id="formMsg" class="hint" role="status"></p>
+    <div class="row modal-actions">
+      <button id="deleteBtn" class="btn danger" hidden>Delete</button>
+      <button id="archiveBtn" class="btn" hidden>Archive</button>
+      <span class="grow"></span>
+      <button id="cancelBtn" class="btn">Cancel</button>
+      <button id="saveBtn" class="btn primary">Save habit</button>
+    </div>
+  </div>
+</div>
+
+<script src="habits-core.js"></script>
+<script src="seasonal.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
