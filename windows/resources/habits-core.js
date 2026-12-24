@@ -53,7 +53,9 @@
   /* Toggle a check for `key`. Future days can never be checked.
      Returns {ok, done} or {ok:false, reason}. Mutates habit.checks. */
   function toggleCheck(habit, key, todayKey) {
-    if (!habit || !isValidKey(key)) return { ok: false, reason: 'invalid-date' };
+    if (!habit || !isValidKey(key) || !isValidKey(todayKey)) {
+      return { ok: false, reason: 'invalid-date' };
+    }
     if (diffDays(todayKey, key) > 0) return { ok: false, reason: 'future' };
     if (!habit.checks) habit.checks = {};
     if (habit.checks[key]) { delete habit.checks[key]; return { ok: true, done: false }; }

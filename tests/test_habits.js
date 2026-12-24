@@ -32,6 +32,12 @@ ok(!C.isDone(h, '2026-12-24'), 'future never stored');
 eq(C.toggleCheck(h, '2026-12-22', '2026-12-23'), { ok: true, done: true }, 'fix yesterday');
 eq(C.toggleCheck(h, '2026-12-22', '2026-12-23'), { ok: true, done: false }, 'untick past day');
 eq(C.toggleCheck(h, 'garbage', '2026-12-23').ok, false);
+/* an invalid todayKey must not bypass the future-day guard (NaN diff) */
+h = habit();
+eq(C.toggleCheck(h, '2026-12-24', 'garbage'), { ok: false, reason: 'invalid-date' });
+eq(C.toggleCheck(h, '2026-12-24', ''), { ok: false, reason: 'invalid-date' });
+eq(C.toggleCheck(h, '2026-12-24', null), { ok: false, reason: 'invalid-date' });
+ok(!C.isDone(h, '2026-12-24'), 'nothing stored when todayKey invalid');
 
 /* streaks: basic, grace for today-not-done, broken, fixed-yesterday revival */
 h = habit({ checks: { '2026-12-21': 1, '2026-12-22': 1, '2026-12-23': 1 } });
