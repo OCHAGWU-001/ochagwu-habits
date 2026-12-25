@@ -83,7 +83,8 @@
   }
 
   function longestStreak(habit, todayKey) {
-    var keys = Object.keys(habit.checks || {}).filter(isValidKey).sort();
+    var keys = Object.keys(habit.checks || {})
+      .filter(function (k) { return isValidKey(k) && habit.checks[k]; }).sort();
     if (!keys.length) return 0;
     var run = 0, best = 0, key = keys[0];
     var end = diffDays(keys[0], todayKey) >= 0 ? todayKey : keys[keys.length - 1];
@@ -99,7 +100,10 @@
   }
 
   function totalDone(habit) {
-    return Object.keys(habit.checks || {}).filter(isValidKey).length;
+    // Only truthy checks count: an unticked day stored as false (or any
+    // falsy value) must not inflate totals, matching isDone().
+    return Object.keys(habit.checks || {})
+      .filter(function (k) { return isValidKey(k) && habit.checks[k]; }).length;
   }
 
   /* Completion over the last `windowDays` calendar days ending todayKey.

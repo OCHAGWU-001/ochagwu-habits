@@ -137,4 +137,9 @@ const xss = C.parseImport(JSON.stringify({ habits: [{ name: '<script>alert(1)</s
 ok(xss.ok && xss.state.habits[0].name.includes('<script>'),
    'name stored raw; UI escapes on render (esc() in app.js)');
 
+/* falsy stored checks never count as done */
+h = habit({ checks: { '2026-12-21': false, '2026-12-22': 0, '2026-12-23': 1 } });
+eq(C.totalDone(h), 1, 'false/0 checks do not inflate totalDone');
+eq(C.longestStreak(h, '2026-12-23'), 1, 'false checks do not extend longest streak');
+eq(C.totalDone(habit({ checks: { '2026-12-23': false } })), 0);
 console.log('test_habits.js: all ' + n + ' assertions passed');
