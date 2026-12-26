@@ -142,4 +142,13 @@ h = habit({ checks: { '2026-12-21': false, '2026-12-22': 0, '2026-12-23': 1 } })
 eq(C.totalDone(h), 1, 'false/0 checks do not inflate totalDone');
 eq(C.longestStreak(h, '2026-12-23'), 1, 'false checks do not extend longest streak');
 eq(C.totalDone(habit({ checks: { '2026-12-23': false } })), 0);
+/* duplicate/invalid weekdays: [1x7] is Mondays-only, not every day
+   (26 Dec 2026; 21 Dec 2026 = Mon, 22 Dec = Tue, 23 Dec = Wed) */
+h = habit({ days: [1, 1, 1, 1, 1, 1, 1] });
+ok(C.isScheduled(h, '2026-12-21'), 'duplicate Mondays still scheduled Monday');
+ok(!C.isScheduled(h, '2026-12-22'), 'duplicate Mondays not scheduled Tuesday');
+ok(C.isScheduled(habit({ days: [0, 1, 2, 3, 4, 5, 6, 6] }), '2026-12-23'),
+   'all seven distinct days scheduled');
+ok(C.isScheduled(habit({ days: [9, 'x'] }), '2026-12-23'),
+   'no valid days = every day, matching sanitizeHabit');
 console.log('test_habits.js: all ' + n + ' assertions passed');

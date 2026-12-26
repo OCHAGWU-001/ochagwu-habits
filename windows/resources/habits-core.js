@@ -45,8 +45,15 @@
   function isScheduled(habit, key) {
     if (!habit || !isValidKey(key)) return false;
     var days = habit.days;
-    if (!Array.isArray(days) || days.length === 0 || days.length >= 7) return true;
-    return days.indexOf(weekday(key)) !== -1;
+    if (!Array.isArray(days)) return true;
+    // Count distinct valid weekdays only: [1,1,1,1,1,1,1] is Mondays-only,
+    // but the old length>=7 shortcut scheduled it every day. No valid days
+    // means every day, matching sanitizeHabit (invalid days -> []).
+    var valid = days.filter(function (d, i) {
+      return Number.isInteger(d) && d >= 0 && d <= 6 && days.indexOf(d) === i;
+    });
+    if (valid.length === 0 || valid.length >= 7) return true;
+    return valid.indexOf(weekday(key)) !== -1;
   }
   function isDone(habit, key) { return !!(habit && habit.checks && habit.checks[key]); }
 
